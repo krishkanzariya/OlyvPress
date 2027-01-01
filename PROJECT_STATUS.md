@@ -4,7 +4,7 @@
 
 ## Current Milestone and Phase
 - **Current Milestone:** M2 — Simulation Kernel, Latency, Regimes, Noise & Informed Agents
-- **Phase:** M2 implemented & locally verified; pushing to GitHub to verify CI
+- **Phase:** M2 complete (locally verified and CI-verified on GitHub Actions; ready for M3 planning)
 
 ## Completed Tasks (Locally Verified)
 - **M1 Exchange Core (`src/olyvpress/book/`):** Complete and CI-verified (`v0.1.0-m1-complete`).
@@ -34,9 +34,9 @@
 | `.venv/bin/ruff format --check .` | 15 files | `15 files already formatted` | Locally & CI-verified |
 | `.venv/bin/mypy src` | 4 source files (`strict = true`) | `Success: no issues found` | Locally & CI-verified |
 | `.venv/bin/pytest --cov=olyvpress.book --cov-branch --cov-fail-under=90 tests/book` | 13 tests | `13 passed`, `97.46%` branch coverage | Locally & CI-verified |
-| `.venv/bin/pytest --cov=olyvpress --cov-branch --cov-fail-under=75` | 14 tests | `14 passed`, `97.46%` branch coverage | Locally & CI-verified |
+| `.venv/bin/pytest --cov=olyvpress --cov-branch --cov-fail-under=75` | 23 tests | `23 passed`, `94.92%` branch coverage | Locally & CI-verified |
 | `.venv/bin/pip-audit` | Installed environment | `No known vulnerabilities found` (skips local `olyvpress`) | Locally & CI-verified |
-| GitHub Actions CI (`53118312986`) | `.github/workflows/ci.yml` on `main` (`69997e6`) | `success` in 23s | **CI-verified** |
+| GitHub Actions CI (`53119278525`) | `.github/workflows/ci.yml` on `main` (`d0d7c6c`) | `success` in 26s | **CI-verified** |
 
 ## Next Three Recommended Actions
 1. Review M1 implementation and `docs/engineering/LEARNINGS.md` before starting M2.

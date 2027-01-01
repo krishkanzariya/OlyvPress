@@ -3,10 +3,10 @@
 All notable changes to OlyvPress are documented in this file.
 Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`), with milestone pre-1.0 tags (e.g. `v0.1.0-m1-complete`).
 
-## [Unreleased]
+## [0.2.0] — 2027-01-01 (`v0.2.0-m2-complete`)
 
 ### Added
-- **M2 (`olyvpress.sim`, `olyvpress.agents`):** Discrete-event `SimulationKernel` with `(time, priority, sequence)` virtual clock, configurable `order_latency` and `market_data_latency`, versioned historical snapshots, `FundamentalProcess` with `CALM`/`VOLATILE`/`SHOCK` windows, SHA-256 `derive_seed` RNG stream isolation, `NoiseTrader`, and `InformedTrader` (locally verified; CI verification pending push).
+- **M2 (`olyvpress.sim`, `olyvpress.agents`):** Discrete-event `SimulationKernel` with `(time, priority, sequence)` virtual clock, configurable `order_latency` and `market_data_latency`, versioned historical snapshots, `FundamentalProcess` with `CALM`/`VOLATILE`/`SHOCK` windows, SHA-256 `derive_seed` RNG stream isolation, `NoiseTrader`, and `InformedTrader`.
 - Project memory and engineering history system (`PROJECT_STATUS.md`, `CHANGELOG.md`, `docs/engineering/DEVLOG.md`, `DECISIONS.md`, `KNOWN_ISSUES.md`, `LEARNINGS.md`).
 
 ## [0.1.0] — 2027-01-01 (`v0.1.0-m1-complete`)
