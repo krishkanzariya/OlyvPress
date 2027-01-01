@@ -28,3 +28,14 @@ This file tracks concepts introduced in OlyvPress so you can study and defend th
 4. Why is `best_bid < best_ask` an invariant after every matching step, and when could a book ever appear crossed in real exchanges?
 5. Why use a slow list-based reference matcher in tests alongside unit tests? What bug did unit tests catch that our first property test missed?
 6. What is the time complexity of `submit`, `modify`, and `cancel` in our current `OrderBook`, and how would you optimize `O(P)` and `O(Q)` if needed?
+
+---
+
+## Milestone 2: Discrete-Event Simulation, Latency & Agents
+
+### Concepts Introduced
+- **Discrete-Event Simulation (DES) & Virtual Clock:** Time advances only from event to event via a min-heap; no wall-clock time is ever read.
+- **Event Priority & Tie-Breaking:** Same-timestamp ordering `(time, priority, sequence)` ensures deterministic causality (`FUNDAMENTAL_STEP` before `AGENT_WAKE`, and FIFO order among simultaneous exchange arrivals).
+- **Information Channel Latency:** Agents see delayed public `MarketDataSnapshot`s AND delayed private `own_orders` (`<= t - market_data_latency`), preventing look-ahead bias.
+- **Fundamental Value & Regimes:** Hidden `V(t)` evolving under `CALM`, `VOLATILE`, and `SHOCK` windows, observed only as a noisy signal by informed traders.
+- **Independent RNG Streams:** Using SHA-256 (`derive_seed`) rather than Python's randomized `hash()` ensures identical replay across processes and prevents one agent from perturbing another agent's or the fundamental process's random draws.

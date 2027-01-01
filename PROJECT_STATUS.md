@@ -3,25 +3,19 @@
 **Last Updated:** 2027-01-01
 
 ## Current Milestone and Phase
-- **Current Milestone:** M1 — Complete Exchange (`src/olyvpress/book/`)
-- **Phase:** M1 complete (locally verified and CI-verified on GitHub Actions; ready for M2 planning)
+- **Current Milestone:** M2 — Simulation Kernel, Latency, Regimes, Noise & Informed Agents
+- **Phase:** M2 implemented & locally verified; pushing to GitHub to verify CI
 
 ## Completed Tasks (Locally Verified)
-- **Project Setup:** Python 3.12 `src/` layout (`pyproject.toml`), `pytest`, `hypothesis`, `ruff`, `mypy --strict`, `pytest-cov`, `pip-audit`, `.gitignore`, `README.md`, and `.github/workflows/ci.yml`.
-- **Context & Rules:** Saved `docs/CONTEXT.md` from `OLYVPRESS_CONTEXT.md` and updated `AGENTS.md`.
-- **M1 Exchange Core (`src/olyvpress/book/`):**
-  - Integer-only prices (ticks) and quantities; `StrEnum` types; frozen snapshot dataclasses.
-  - Limit and market orders with price-time (FIFO) priority; trades execute at resting maker price; unfilled market remainder discarded.
-  - Order ownership (`owner_id`) on orders, `Order`, and `Trade`.
-  - `modify()` with in-place priority retention (reduce-only at same price) and priority loss + immediate re-match (price change or quantity increase).
-  - Self-trade prevention (STP): stops matching on `maker.owner_id == taker.owner_id`, preserves prior partial fills against other owners, leaves resting order untouched, cancels incoming remainder, and reports `stp_cancelled_quantity` and `stp_reason`.
-  - Immutable `ExchangeEvent` audit log with 1-based monotonic `sequence` (independent of 1-based `Trade.sequence`).
-  - L1/L2 `MarketDataSnapshot` (`best_bid`, `best_ask`, `spread`, `bids`, `asks` with `PriceLevel(price, quantity, order_count)`).
-  - Permanent rejection of reused `order_id`s after acceptance (including after cancel, full fill, market discard, and STP).
-- **M1 Testing & Documentation:**
-  - ADR recorded in `docs/adr/0001-m1-exchange-interface.md`.
-  - Unit tests (`tests/book/test_order_book.py`), independent slow `ReferenceMatcher` (`tests/book/reference_matcher.py`), and Hypothesis differential + conservation property tests (`tests/book/test_order_book_properties.py`).
-- **Local Git Initialization:** Initialized `main` branch and staged files (no commits yet).
+- **M1 Exchange Core (`src/olyvpress/book/`):** Complete and CI-verified (`v0.1.0-m1-complete`).
+- **M2 Simulation & Agents (`src/olyvpress/sim/`, `src/olyvpress/agents/`):**
+  - ADR recorded in `docs/adr/0002-m2-simulation-and-agents.md`.
+  - Validated configs (`LatencyConfig`, `RegimeParams`, `RegimeWindow`, `FundamentalConfig`, `SimulationConfig`, `AgentSpec`).
+  - Deterministic SHA-256 component seed derivation (`derive_seed`, no `hash()`).
+  - `FundamentalProcess` with `CALM`/`VOLATILE`/`SHOCK` windows and `>= 1` tick clamping.
+  - `SimulationKernel` with `(time, priority, sequence)` virtual clock, versioned historical market-data & private `own_orders` snapshots (`<= t - L_md`), order arrival latency (`t + L_ord`), and structured `SimPayload` event log.
+  - `NoiseTrader` and `InformedTrader` with agent-namespaced order IDs (`f"{agent_id}:{seq}"`).
+  - Unit & replay tests in `tests/sim/` and `tests/agents/` (`23 passed`, `94.92%` overall branch coverage).
 
 ## In-Progress Tasks
 - None (M1 closed; ready to begin M2 planning upon approval).

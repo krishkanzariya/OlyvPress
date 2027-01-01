@@ -32,3 +32,12 @@ This log summarizes key technical and architectural decisions. Detailed interfac
 - **Date:** 2027-01-01
 - **Decision:** Implemented `tests/book/reference_matcher.py` as a simple `O(N log N)` list-sorting oracle sharing zero matching/queue code with `OrderBook`.
 - **Consequences:** High confidence in FIFO, price-level sweeps, `modify` priority rules, STP, and L2 aggregation under Hypothesis sequences.
+
+## TD-005: M2 Discrete-Event Kernel, Latency & RNG Stream Isolation
+- **Date:** 2027-01-01
+- **ADR:** [docs/adr/0002-m2-simulation-and-agents.md](file:///home/krishkanzariya/Desktop/OlyvPress/docs/adr/0002-m2-simulation-and-agents.md) (Accepted)
+- **Decision:**
+  - Order events by `(time: int, priority: int, sequence: int)` (`FUNDAMENTAL_STEP` < `EXCHANGE_*` < `AGENT_WAKE`); reject past-timestamp scheduling (`time < now`).
+  - Enforce market-data and private order-status latency via versioned historical snapshots (`timestamp <= t - L_md`, largest `(timestamp, version)`) and order latency by scheduling exchange arrivals at `t + L_ord` (zero-latency executes at `t`).
+  - Use explicit non-overlapping `RegimeWindow(start_time, end_time, regime)` windows for `FundamentalProcess` (`max(1, round(...))` lower bound), SHA-256 component seed derivation (`derive_seed`, never `hash()`), agent-namespaced order IDs (`f"{agent_id}:{seq}"`), and structured `SimPayload` log records.
+- **Consequences:** Deterministic cross-platform replay under identical code/config/seed, zero future-data or private-fill leakage, and clean regime windows for M5 experiments.

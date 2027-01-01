@@ -44,3 +44,22 @@
 
 ### Remaining Work
 - Configure `git config user.name` / `user.email`, commit, add GitHub remote, push `main`, verify CI remotely, and tag `v0.1.0-m1-complete`.
+
+---
+
+## 2027-01-01 (Session 2) — M2 Simulation Kernel, Regimes, and Agents
+
+### What We Worked On
+- Authored [docs/adr/0002-m2-simulation-and-agents.md](file:///home/krishkanzariya/Desktop/OlyvPress/docs/adr/0002-m2-simulation-and-agents.md) defining M2 event ordering (`(time, priority, sequence)`), versioned historical snapshots (`<= t - L_md`), order arrival latency (`t + L_ord`), `RegimeWindow` intervals, SHA-256 component seed derivation, and structured `SimPayload` logs.
+- Implemented `src/olyvpress/sim/` (`types.py`, `rng.py`, `fundamental.py`, `kernel.py`, `__init__.py`) and `src/olyvpress/agents/` (`base.py`, `noise.py`, `informed.py`, `__init__.py`).
+- Wrote tests in `tests/sim/` (`test_fundamental.py`, `test_kernel.py`) and `tests/agents/` (`test_agents.py`) covering latency isolation, zero-latency conflicts, RNG stream isolation, `V(t) >= 1` clamping, and multi-agent deterministic replay.
+
+### Problems Encountered & Resolutions
+- **Circular import between `olyvpress.sim.kernel` and `olyvpress.agents.base`:** Resolved using `from __future__ import annotations` and `if TYPE_CHECKING:` for `Agent` in `kernel.py`.
+
+### Tests & Checks Performed (Local)
+- `.venv/bin/ruff check .` → `All checks passed!`
+- `.venv/bin/ruff format --check .` → `36 files already formatted`
+- `.venv/bin/mypy src` → `Success: no issues found in 13 source files`
+- `.venv/bin/pytest --cov=olyvpress.book --cov-branch --cov-fail-under=90 tests/book` → `13 passed`, `97.46%`
+- `.venv/bin/pytest --cov=olyvpress --cov-branch --cov-fail-under=75` → `23 passed`, `94.92%`
