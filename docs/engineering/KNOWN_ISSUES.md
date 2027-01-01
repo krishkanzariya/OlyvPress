@@ -20,10 +20,9 @@
 - **Impact:** Acceptable for single simulation runs in M1–M4; very long multi-million-event runs would consume significant RAM.
 - **Planned Resolution:** Address in M2/M5 if streaming/chunked event sinks are needed.
 
-### KI-004: Remote CI Not Yet Verified
+### KI-004: Remote CI Verification (Resolved)
 - **Component:** `.github/workflows/ci.yml`
-- **Description:** Git repository is initialized locally, but no GitHub remote or user identity is configured yet, so GitHub Actions has not executed remotely.
-- **Planned Resolution:** Configure Git identity, push to GitHub, and verify CI run.
+- **Resolution (2027-01-01):** Pushed `main` (`69997e6`) to `https://github.com/krishkanzariya/OlyvPress.git`; GitHub Actions run `53118312986` passed all steps in 23s.
 
 ### KI-005: `pip-audit` Skips Local Editable Package
 - **Component:** `pip-audit` check

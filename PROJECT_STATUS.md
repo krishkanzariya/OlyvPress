@@ -4,7 +4,7 @@
 
 ## Current Milestone and Phase
 - **Current Milestone:** M1 — Complete Exchange (`src/olyvpress/book/`)
-- **Phase:** M1 closure (implemented & locally verified; awaiting Git identity/remote to push and verify CI)
+- **Phase:** M1 complete (locally verified and CI-verified on GitHub Actions; ready for M2 planning)
 
 ## Completed Tasks (Locally Verified)
 - **Project Setup:** Python 3.12 `src/` layout (`pyproject.toml`), `pytest`, `hypothesis`, `ruff`, `mypy --strict`, `pytest-cov`, `pip-audit`, `.gitignore`, `README.md`, and `.github/workflows/ci.yml`.
@@ -24,29 +24,27 @@
 - **Local Git Initialization:** Initialized `main` branch and staged files (no commits yet).
 
 ## In-Progress Tasks
-- **M1 Final Closure:** Initial Git commit, GitHub remote configuration, push to `origin main`, and remote CI verification.
-- **Project Memory System:** Establishing `PROJECT_STATUS.md`, `CHANGELOG.md`, and `docs/engineering/` files.
+- None (M1 closed; ready to begin M2 planning upon approval).
 
 ## Pending Tasks
-- **M1:** Create initial commit, push to GitHub, verify `.github/workflows/ci.yml` passes remotely, and tag `v0.1.0-m1-complete`.
 - **M2 (Weeks 4–5):** Discrete-event simulation kernel (virtual clock, sequence tie-breaking), configurable latency, hidden fundamental value regimes (calm/volatile/shock), noise and informed agents, deterministic replay tests.
 - **M3–M7:** Accounting & risk metrics (M3), market-making strategies (M4), experiment runner & study (M5), replay dashboard & Docker (M6), final docs & v1.0 release (M7).
 
 ## Known Blockers
-- **Remote CI Verification:** No GitHub remote is configured and `git config user.name` / `user.email` are not yet set, so the initial commit and remote GitHub Actions run cannot execute yet.
+- None.
 
-## Latest Test and Quality-Check Results (Local)
+## Latest Test and Quality-Check Results (Local & Remote CI)
 | Check | Scope | Result | Status |
 |---|---|---|---|
-| `.venv/bin/ruff check .` | Entire repo | `All checks passed!` | Locally verified |
-| `.venv/bin/ruff format --check .` | 15 files | `15 files already formatted` | Locally verified |
-| `.venv/bin/mypy src` | 4 source files (`strict = true`) | `Success: no issues found` | Locally verified |
-| `.venv/bin/pytest --cov=olyvpress.book --cov-branch --cov-fail-under=90 tests/book` | 13 tests | `13 passed`, `97.46%` branch coverage | Locally verified |
-| `.venv/bin/pytest --cov=olyvpress --cov-branch --cov-fail-under=75` | 14 tests | `14 passed`, `97.46%` branch coverage | Locally verified |
-| `.venv/bin/pip-audit` | Installed environment | `No known vulnerabilities found` (skips local `olyvpress`) | Locally verified |
-| GitHub Actions CI | `.github/workflows/ci.yml` | Not yet run | **Not CI-verified** |
+| `.venv/bin/ruff check .` | Entire repo | `All checks passed!` | Locally & CI-verified |
+| `.venv/bin/ruff format --check .` | 15 files | `15 files already formatted` | Locally & CI-verified |
+| `.venv/bin/mypy src` | 4 source files (`strict = true`) | `Success: no issues found` | Locally & CI-verified |
+| `.venv/bin/pytest --cov=olyvpress.book --cov-branch --cov-fail-under=90 tests/book` | 13 tests | `13 passed`, `97.46%` branch coverage | Locally & CI-verified |
+| `.venv/bin/pytest --cov=olyvpress --cov-branch --cov-fail-under=75` | 14 tests | `14 passed`, `97.46%` branch coverage | Locally & CI-verified |
+| `.venv/bin/pip-audit` | Installed environment | `No known vulnerabilities found` (skips local `olyvpress`) | Locally & CI-verified |
+| GitHub Actions CI (`53118312986`) | `.github/workflows/ci.yml` on `main` (`69997e6`) | `success` in 23s | **CI-verified** |
 
 ## Next Three Recommended Actions
-1. Set `git config user.name` and `git config user.email`, then create the initial commit on `main`.
-2. Create an empty GitHub repository, add `origin`, push `main`, and verify all GitHub Actions jobs pass remotely; then tag `v0.1.0-m1-complete`.
-3. Begin M2 planning (discrete-event simulation kernel, virtual clock, regimes, and noise/informed agents) per `docs/CONTEXT.md`.
+1. Review M1 implementation and `docs/engineering/LEARNINGS.md` before starting M2.
+2. Propose and approve the M2 detailed task plan (simulation kernel, virtual clock, regimes, noise & informed agents).
+3. Consider updating `actions/checkout@v4` / `actions/setup-python@v5` in `.github/workflows/ci.yml` when convenient (GitHub Actions noted Node 20 deprecation).

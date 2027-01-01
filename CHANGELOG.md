@@ -8,7 +8,7 @@ Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`), with milestone pre
 ### Added
 - Project memory and engineering history system (`PROJECT_STATUS.md`, `CHANGELOG.md`, `docs/engineering/DEVLOG.md`, `DECISIONS.md`, `KNOWN_ISSUES.md`, `LEARNINGS.md`).
 
-## [0.1.0] — M1 (Locally Verified; Tag Pending Remote Push)
+## [0.1.0] — 2027-01-01 (`v0.1.0-m1-complete`)
 
 ### Added
 - Python 3.12 `src/olyvpress/` package layout, `pyproject.toml`, `README.md`, `.gitignore`, and GitHub Actions CI workflow (`.github/workflows/ci.yml`).
